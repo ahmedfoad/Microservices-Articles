@@ -1,0 +1,7 @@
+services:
+  submission.api:
+    image: ${DOCKER_REGISTRY-}submissionapi
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Services/Submission/Submission.API/Dockerfile
