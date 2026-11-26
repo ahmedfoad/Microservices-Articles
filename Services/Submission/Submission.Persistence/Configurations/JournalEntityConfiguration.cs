@@ -1,16 +1,16 @@
-﻿namespace Submission.Persistence.Configurations
-{
-    public class JournalEntityConfiguration : EntityConfiguration<Journal>
-    {
-        public override void Configure(EntityTypeBuilder<Journal> builder)
-        {
-            builder.Property(x => x.Name)
-                .HasMaxLength(64)
-                .IsRequired();
+﻿using Blocks.EntityFramework.EntityConfigurations;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Submission.Domain.Entities;
 
-            builder.Property(x => x.Abreviation)
-                .HasMaxLength(8)
-                .IsRequired();
-        }
+namespace Submission.Persistence.EntityConfigurations;
+
+internal class JournalEntityConfiguration : EntityConfiguration<Journal>
+{
+    public override void Configure(EntityTypeBuilder<Journal> builder)
+    {
+        base.Configure(builder);
+
+        builder.Property(e => e.Name).HasMaxLength(64).IsRequired();
+        builder.Property(e => e.Abbreviation).HasMaxLength(16).IsRequired();
     }
 }

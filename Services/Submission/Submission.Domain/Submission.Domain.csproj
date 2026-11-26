@@ -10,6 +10,7 @@
     <ProjectReference Include="..\..\..\BuildingBlocks\Articles.Abstractions\Articles.Abstractions.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Block.EntityFramework\Blocks.EntityFramework.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Blocks.Core\Blocks.Core.csproj" />
+    <ProjectReference Include="..\..\..\Modules\FileStorage.Contracts\FileStorage.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

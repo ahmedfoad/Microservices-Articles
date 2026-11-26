@@ -1,6 +1,5 @@
 ﻿using Blocks.Core.Constraints;
-using Blocks.Core.FluentValidation;
-using Submission.Domain.Entities.ValueObject;
+using Blocks.FluentValidation;
 
 namespace Submission.Application.Features.CreateAndAssignAuthor;
 
@@ -15,8 +14,8 @@ public record CreateAndAssignAuthorCommand(
     bool IsCorrespondingAuthor = false
     ) : ArticleCommand
 {
-    public override ArticleActionType ActionType { get; set; } = ArticleActionType.AssignAuthor;
-   
+    public override ArticleActionType ActionType => ArticleActionType.AssignAuthor;
+
 }
 
 

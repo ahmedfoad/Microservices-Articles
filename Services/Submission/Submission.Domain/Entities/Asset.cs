@@ -1,12 +1,14 @@
-﻿namespace Submission.Domain.Entities;
+﻿using Blocks.Domain.Entities;
 
-public partial class Asset : IEntity
+namespace Submission.Domain.Entities;
+
+public partial class Asset : Entity
 {
-    public int Id { get; set; }
-    public AssetName Name { get; } = null!;
-    public AssetType Type { get; }
+    public AssetName Name { get; private set; } = null!;
+    public AssetType Type { get; private set; }
 
-    public int ArticleId { get; set; }
-    public virtual Article Article { get; set; } = null!;
+    public int ArticleId { get; private set; }
+    public virtual Article Article { get; private set; } = null!;
+
     public File File { get; set; } = null!;
 }

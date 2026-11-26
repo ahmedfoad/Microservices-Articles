@@ -1,46 +1,34 @@
-﻿namespace Submission.Persistence.Configurations;
+﻿using Blocks.EntityFramework.EntityConfigurations;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Submission.Domain.Entities;
 
-public class PersonEntityConfiguration : EntityConfiguration<Person>
+namespace Submission.Persistence.EntityConfigurations;
+
+internal class PersonEntityConfiguration : EntityConfiguration<Person>
 {
-    public override void Configure(EntityTypeBuilder<Person> builder)
-    {
-        base.Configure(builder);
+		public override void Configure(EntityTypeBuilder<Person> builder)
+		{
+				base.Configure(builder);
 
-        builder.Property(x => x.FirstName)
-            .HasMaxLength(64)
-            .IsRequired();
+				builder.HasIndex(x => x.UserId).IsUnique();
 
-        builder.Property(x => x.LastName)
-            .HasMaxLength(64)
-            .IsRequired();
+				builder.HasDiscriminator<string>(e => e.TypeDiscriminator)
+						.HasValue<Person>(nameof(Person))
+						.HasValue<Author>(nameof(Author)); 
 
-        builder.Property(x => x.Title)
-            .HasMaxLength(64)
-            .IsRequired();
+				builder.Property(e => e.FirstName).IsRequired().HasMaxLength(64);
+				builder.Property(e => e.LastName).IsRequired().HasMaxLength(64);
+				builder.Property(e => e.Title).HasMaxLength(64);
+				builder.Property(e => e.Affiliation).IsRequired().HasMaxLength(512)
+						.HasComment("Institution or organization they are associated with when they conduct their research.");
 
-        builder.Property(x => x.Affiliation)
-            .HasMaxLength(512)
-            .HasComment("Institution or organization they are associated with when they conduct thier research")
-            .IsRequired();
-
-        builder.HasDiscriminator(x => x.TypeDiscrimintor)
-            .HasValue<Person>(nameof(Person)) // base class
-            .HasValue<Author>(nameof(Author)); // inhireted class
-
-
-        builder.Property(x => x.TypeDiscrimintor)
-          .IsRequired(false);
-
-        // Index
-        builder.HasIndex(x => x.UserId)
-            .IsUnique();
-
-        builder.ComplexProperty(x => x.Email, emailBuilder =>
-        {
-            emailBuilder.Property(email => email.Value)
-                .HasColumnName(nameof(Person.Email))
-                .HasMaxLength(254);
-        });
-    }
+				builder.ComplexProperty(
+					 o => o.EmailAddress, builder =>
+					 {
+							 builder.Property(n => n.Value)
+									 .HasColumnName(builder.Metadata.PropertyInfo!.Name)
+									 .HasMaxLength(64);
+					 });
+		}
 }
-

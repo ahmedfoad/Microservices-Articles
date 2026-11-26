@@ -8,7 +8,9 @@
     <Project Path="BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="294edffa-4f58-4cea-9b1c-5b1b7a04b8a4" />
     <Project Path="BuildingBlocks/Blocks.Security/Blocks.Security.csproj" Id="4d797edc-29a9-4930-8329-efa34714629c" />
   </Folder>
-  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/">
+    <Project Path="Modules/FileStorage.Contracts/FileStorage.Contracts.csproj" Id="1da2d62c-a7e2-4070-9d75-c865cd939803" />
+  </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Submission/">
     <Project Path="Services/Submission/Submission.API/Submission.API.csproj" />

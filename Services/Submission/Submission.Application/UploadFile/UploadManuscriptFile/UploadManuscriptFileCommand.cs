@@ -1,4 +1,4 @@
-﻿using Blocks.Core.FluentValidation;
+﻿using Blocks.FluentValidation;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
@@ -19,7 +19,7 @@ public record UploadManuscriptFileCommand(
 
     ) : ArticleCommand
 {
-    public override ArticleActionType ActionType { get; set; } = ArticleActionType.Upload;
+    public override ArticleActionType ActionType => ArticleActionType.UploadAsset;
 
 }
 

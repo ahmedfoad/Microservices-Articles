@@ -1,16 +1,16 @@
-﻿namespace Submission.Persistence.Configurations;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Submission.Domain.Entities;
 
-public class AuthorEntityConfiguration : IEntityTypeConfiguration<Author>
+namespace Submission.Persistence.EntityConfigurations;
+
+internal class AuthorEntityConfiguration : IEntityTypeConfiguration<Author>
 {
-    public void Configure(EntityTypeBuilder<Author> builder)
-    {
-
-        builder.Property(x => x.Discipline)
-            .HasMaxLength(64)
-            .HasComment("The Author's main field of study or research (e.g biology, computer science)");
-
-        builder.Property(x => x.Degree)
-            .HasMaxLength(64)
-            .HasComment("The Author's highest academic qualifications (e.g PhD in mathematics, MSc in chemistry)");
-    }
+		public void Configure(EntityTypeBuilder<Author> builder)
+		{
+				builder.Property(e => e.Discipline).HasMaxLength(64)
+						.HasComment("The author's main field of study or research (e.g., Biology, Computer Science).");
+				builder.Property(e => e.Degree).HasMaxLength(512)
+						.HasComment("The author's highest academic qualification (e.g., PhD in Mathematics, MSc in Chemistry).");
+		}
 }

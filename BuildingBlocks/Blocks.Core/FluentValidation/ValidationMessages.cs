@@ -1,4 +1,4 @@
-﻿namespace Blocks.Core.FluentValidation;
+﻿namespace Blocks.FluentValidation;
 
 public static class ValidationMessages
 {

@@ -7,7 +7,7 @@ public class ArticleActor
     public int PersonId { get; set; }
     public Person Person { get; set; } = null!;
     public UserRoleType Role { get; init; }
-    public string TypeDiscriminator { get; init; } = null!;
+    public string TypeDiscriminator { get; init; } = null!; // EF discriminator to manage inheritance
     public ICollection<ContributionArea> ContributionAreas { get; init; }
 }
 

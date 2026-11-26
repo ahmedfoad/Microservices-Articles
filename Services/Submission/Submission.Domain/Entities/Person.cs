@@ -1,15 +1,22 @@
-﻿namespace Submission.Domain.Entities;
+﻿using Blocks.Domain.Entities;
 
-public class Person : IEntity
+namespace Submission.Domain.Entities;
+
+public class Person : Entity
 {
-    public int Id { get; set; }
-    public int? UserId { get; init; }
     public required string FirstName { get; init; }
     public required string LastName { get; init; }
-    public string FullName => $"{FirstName} {LastName}";
+
+    public string FullName => FirstName + " " + LastName;
+
     public string? Title { get; init; }
-    public EmailAddress? Email { get; init; }
-    public string? Affiliation { get; init; }
-    public string TypeDiscrimintor { get; init; } = null!; // EF Discrimintor
-    public IReadOnlyList<ArticleActor> ArticleActors { get; init; } = [];
+    public required EmailAddress EmailAddress { get; init; }
+    public required string Affiliation { get; init; }
+
+    public int? UserId { get; set; }
+
+    public IReadOnlyCollection<ArticleActor> ArticleActors { get; private set; } = new List<ArticleActor>();
+
+
+    public string TypeDiscriminator { get; init; } = null!; // EF discriminator
 }

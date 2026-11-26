@@ -10,5 +10,5 @@ public interface IAuditableAction
 public interface IAuditableAction<TActionType> : IAuditableAction
     where TActionType : Enum
 {
-    TActionType ActionType { get; set; }
+    TActionType ActionType { get; }
 }

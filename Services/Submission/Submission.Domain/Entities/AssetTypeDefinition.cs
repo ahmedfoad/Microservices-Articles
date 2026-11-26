@@ -1,12 +1,17 @@
-﻿namespace Submission.Domain.Entities;
+﻿using Blocks.Core.Cache;
+using Blocks.Domain.Entities;
 
-public class AssetTypeDefinition : EnumEntity<AssetType>
+namespace Submission.Domain.Entities;
+
+public partial class AssetTypeDefinition : EnumEntity<AssetType>, ICacheable
 {
-    public byte MaxFileSizeInMB { get; init; }
+    public required byte MaxFileSizeInMB { get; init; }
     public int MaxFileSizeInBytes => (MaxFileSizeInMB * 1024 * 1024);
-    public string DefaultFileExtention { get; init; }
-    public FileExtentions AllowFileExtentions { get; init; }
 
-    public int MaxAssetCount { get; init; } // limit max files for upload
-    public bool AllowMutipleAssets => MaxAssetCount > 1;
+    public required string DefaultFileExtension { get; init; } = default!;
+    public required FileExtensions AllowedFileExtensions { get; init; }
+
+    public int MaxAssetCount { get; init; }
+
+    public bool AllowMultipleAssets => this.MaxAssetCount > 1;
 }

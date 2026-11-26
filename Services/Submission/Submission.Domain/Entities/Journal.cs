@@ -1,10 +1,13 @@
-﻿namespace Submission.Domain.Entities;
+﻿
 
-public partial class Journal : IEntity
+namespace Submission.Domain.Entities;
+
+public partial class Journal : Entity
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Abreviation { get; set; }
-    private readonly List<Article> _articles = [];
-    public IReadOnlyList<Article> Articles => _articles;
+    public required string Name { get; set; }
+    public required string Abbreviation { get; set; }
+
+
+    private readonly List<Article> _articles = new();
+    public IReadOnlyList<Article> Articles => _articles.AsReadOnly();
 }

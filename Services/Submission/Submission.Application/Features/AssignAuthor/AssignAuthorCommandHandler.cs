@@ -8,7 +8,7 @@ public class AssignAuthorCommandHandler(AssignAuthorCommand command, ArticleRepo
         var article = await articleRepository.GetByIdOrThrowAsync(command.ArticleId);
         var author = await articleRepository.Context.Authors.FindByIdOrThrowAsync(command.AuthorId);
 
-        article.AssignAuthor(author, command.ContributionAreas, command.isCorrespondingAuthor);
+        article.AssignAuthor(author, command.ContributionAreas, command.IsCorrespondingAuthor);
 
         await articleRepository.SaveChangesAsync();
 

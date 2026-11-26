@@ -1,29 +1,24 @@
-﻿using Blocks.Core.FluentValidation;
+﻿using Blocks.FluentValidation;
 
 namespace Submission.Application.Features.CreateArticle;
 
-public record CreateArticleCommand(
-    int JournalId,
-    string Title,
-    string Scope,
-    ArticleType ArticleType
-    ) : ArticleCommand
+public record CreateArticleCommand(int JournalId, string Title, string Scope, ArticleType ArticleType) :
+    ArticleCommand
 {
-    public override ArticleActionType ActionType { get; set; } = ArticleActionType.Create;
+    public override ArticleActionType ActionType => ArticleActionType.CreateArticle;
 }
 
-
-public class CreateArticleCommandValidator : ArticleCommandValidator<CreateArticleCommand>
+public class CreateArticleCommandValiator : ArticleCommandValidator<CreateArticleCommand>
 {
-    public CreateArticleCommandValidator()
+    public CreateArticleCommandValiator()
     {
         RuleFor(x => x.Title)
             .NotEmptyWithMessage(nameof(CreateArticleCommand.Title));
-
         RuleFor(x => x.Scope)
             .NotEmptyWithMessage(nameof(CreateArticleCommand.Scope));
 
         RuleFor(x => x.JournalId)
-            .GreaterThan(0).WithMessageForInvalidId(nameof(CreateArticleCommand.Scope));
+            .GreaterThan(0).WithMessageForInvalidId(nameof(CreateArticleCommand.JournalId));
+
     }
 }

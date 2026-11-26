@@ -1,4 +1,10 @@
-﻿namespace Submission.Persistence.Configurations;
+﻿using Blocks.EntityFramework.EntityConfigurations;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Submission.Domain.Entities;
+using Blocks.EntityFramework;
+using Blocks.Core;
+namespace Submission.Persistence.EntityConfigurations;
 
 internal class AssetEntityConfiguration : EntityConfiguration<Asset>
 {
@@ -6,28 +12,19 @@ internal class AssetEntityConfiguration : EntityConfiguration<Asset>
     {
         base.Configure(builder);
 
-        builder.Property(x => x.Type)
-            .HasEnumConvertion();
+        builder.Property(e => e.Type).HasEnumConversion().IsRequired();
 
         builder.ComplexProperty(
-            x => x.Name, builder =>
-            {
-                builder.Property(b => b.Value)
-                // if we didn't add this line, EF will generate a random name
-                .HasColumnName(builder.Metadata.PropertyInfo!.Name)
-                .HasMaxLength(MaxLength.C64)
-                .IsRequired();
-            });
+             e => e.Name, builder =>
+             {
+                 builder.Property(vo => vo.Value)
+                     .HasColumnName(builder.Metadata.PropertyInfo!.Name)
+                     .HasMaxLength(MaxLength.C64).IsRequired();
+             });
 
-        builder.ComplexProperty(
-            x => x.File, fileBuilder =>
-            {
-                new FileEntityConfiguration().Configure(fileBuilder);
-            });
-
-
-
-
+        builder.ComplexProperty(e => e.File, fileBuilder =>
+        {
+            new FileEntityConfiguration().Configure(fileBuilder);
+        });
     }
 }
-

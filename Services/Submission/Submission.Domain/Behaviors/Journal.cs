@@ -4,18 +4,17 @@ public partial class Journal
 {
     public Article CreateArticle(string title, ArticleType type, string scope)
     {
-        var article = new Article
+        var article = new Article()
         {
             Title = title,
             Type = type,
             Scope = scope,
             Journal = this,
-            Stage = ArticleStage.Created,
+            Stage = ArticleStage.Created
         };
+
         _articles.Add(article);
-
-        // Todo: Add a domain event later
-
+        //todo - add domain event later
         return article;
     }
 }
