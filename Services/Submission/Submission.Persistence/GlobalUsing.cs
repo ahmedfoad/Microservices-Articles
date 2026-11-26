@@ -1,0 +1,11 @@
+﻿global using Blocks.EntityFramework;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Submission.Domain.Entities;
+global using File = Submission.Domain.ValueObject.File;
+global using Blocks.EntityFramework.EntityConfigurations;
+global using Blocks.Core.Constraints;
+global using Articles.Abstractions.Enums;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Submission.Persistence.Repositories;

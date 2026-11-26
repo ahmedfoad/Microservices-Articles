@@ -20,6 +20,11 @@ public partial class Article
         });
 
         // Todo : Create domain event
+    }
 
+    public Asset CreateAsset(AssetTypeDefinition type)
+    {
+        var maxAssetNumber = _assets
+        .Where(a=>a.Type == type.Id)
     }
 }

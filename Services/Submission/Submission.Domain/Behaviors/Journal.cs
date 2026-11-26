@@ -1,10 +1,6 @@
-﻿using Articles.Abstractions.Enums;
-using Blocks.Domain.Entities;
+﻿namespace Submission.Domain.Entities;
 
-
-namespace Submission.Domain.Entities;
-
-public partial class Journal : IEntity
+public partial class Journal
 {
     public Article CreateArticle(string title, ArticleType type, string scope)
     {

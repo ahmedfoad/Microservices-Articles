@@ -1,11 +1,4 @@
-﻿using Articles.Abstractions;
-using Blocks.EntityFramework;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Submission.Domain.Entities;
-using Submission.Persistence;
-
-namespace Submission.Application.Features.CreateArticle;
+﻿namespace Submission.Application.Features.CreateArticle;
 
 internal class CreateArticleCommandHandler(Repository<Journal, SubmissionDbContext> journalRepository) : IRequestHandler<CreateArticleCommand, IdResponse>
 {
@@ -17,7 +10,7 @@ internal class CreateArticleCommandHandler(Repository<Journal, SubmissionDbConte
         var article = journal.CreateArticle(command.Title, command.ArticleType, command.Scope);
 
         await AssignCurrenUserAsAuthor(article, command);
-        
+
         await journalRepository.SaveChangesAsync(ct);
 
         return new IdResponse(article.Id);
@@ -27,7 +20,6 @@ internal class CreateArticleCommandHandler(Repository<Journal, SubmissionDbConte
     {
         var author = await journalRepository.Context.Authors.SingleOrDefaultAsync(x => x.UserId == command.CreatedById);
         if (author is not null)
-        { 
-             }
+            article.AssignAuthor(author, [ContributionArea.OriginalDraft], isCorrespondingAuthor: true);
     }
 }

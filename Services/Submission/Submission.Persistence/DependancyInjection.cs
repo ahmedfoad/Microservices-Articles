@@ -1,9 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Submission.Persistence.Repositories;
-
-namespace Submission.Persistence;
+﻿namespace Submission.Persistence;
 
 public static class DependancyInjection
 {

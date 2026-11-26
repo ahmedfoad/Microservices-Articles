@@ -1,9 +1,8 @@
-﻿using Blocks.Core;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace Submission.Domain.Entities.ValueObject;
 
-public sealed partial class EmailAddress : IEquatable<EmailAddress>
+public sealed partial class EmailAddress : StringValueObject
 {
     private const int MaxLength = 254;
 
@@ -13,7 +12,6 @@ public sealed partial class EmailAddress : IEquatable<EmailAddress>
         matchTimeoutMilliseconds: 200)]
     private static partial Regex EmailRegex();
 
-    public string Value { get; }
 
     private EmailAddress(string value) => Value = value;
 
@@ -44,15 +42,4 @@ public sealed partial class EmailAddress : IEquatable<EmailAddress>
             return false;
         }
     }
-
-    public bool Equals(EmailAddress? other) =>
-        other is not null && string.Equals(Value, other.Value, StringComparison.OrdinalIgnoreCase);
-
-    public override bool Equals(object? obj) => Equals(obj as EmailAddress);
-
-    public override int GetHashCode() => Value.ToUpperInvariant().GetHashCode();
-
-    public override string ToString() => Value;
-
-    public static implicit operator string(EmailAddress email) => email.Value;
 }

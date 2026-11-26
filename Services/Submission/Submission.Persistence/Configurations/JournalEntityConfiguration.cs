@@ -1,8 +1,4 @@
-﻿using Blocks.EntityFramework.EntityConfigurations;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Submission.Domain.Entities;
-
-namespace Submission.Persistence.Configurations
+﻿namespace Submission.Persistence.Configurations
 {
     public class JournalEntityConfiguration : EntityConfiguration<Journal>
     {

@@ -1,7 +1,6 @@
-﻿using Articles.Abstractions.Enums;
-namespace Submission.Domain.Entities;
+﻿namespace Submission.Domain.Entities;
 
-public class AuthorActor
+public class ArticleActor
 {
     public int ArticleId { get; set; }
     public Article Article { get; set; } = null!;

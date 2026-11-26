@@ -1,7 +1,4 @@
-﻿using Blocks.Domain.Entities;
-using Submission.Domain.Entities.ValueObject;
-
-namespace Submission.Domain.Entities;
+﻿namespace Submission.Domain.Entities;
 
 public class Person : IEntity
 {
@@ -14,5 +11,5 @@ public class Person : IEntity
     public EmailAddress? Email { get; init; }
     public string? Affiliation { get; init; }
     public string TypeDiscrimintor { get; init; } = null!; // EF Discrimintor
-    public IReadOnlyList<AuthorActor> ArticleActors { get; init; } = [];
+    public IReadOnlyList<ArticleActor> ArticleActors { get; init; } = [];
 }

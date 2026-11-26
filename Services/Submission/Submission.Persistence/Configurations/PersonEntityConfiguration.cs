@@ -1,9 +1,4 @@
-﻿using Blocks.EntityFramework.EntityConfigurations;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Submission.Domain.Entities;
-
-namespace Submission.Persistence.Configurations;
+﻿namespace Submission.Persistence.Configurations;
 
 public class PersonEntityConfiguration : EntityConfiguration<Person>
 {
@@ -31,7 +26,7 @@ public class PersonEntityConfiguration : EntityConfiguration<Person>
         builder.HasDiscriminator(x => x.TypeDiscrimintor)
             .HasValue<Person>(nameof(Person)) // base class
             .HasValue<Author>(nameof(Author)); // inhireted class
-            
+
 
         builder.Property(x => x.TypeDiscrimintor)
           .IsRequired(false);

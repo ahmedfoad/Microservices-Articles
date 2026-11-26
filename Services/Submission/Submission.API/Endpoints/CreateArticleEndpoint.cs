@@ -1,4 +1,5 @@
 ﻿using Articles.Abstractions.Constants;
+using Submission.Application.Features.CreateAndAssignAuthor;
 using Submission.Application.Features.CreateArticle;
 
 namespace Submission.API.Endpoints;

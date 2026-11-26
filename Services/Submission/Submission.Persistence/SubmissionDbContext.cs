@@ -1,7 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Submission.Domain.Entities;
-
-namespace Submission.Persistence;
+﻿namespace Submission.Persistence;
 
 public class SubmissionDbContext(DbContextOptions<SubmissionDbContext> options) : DbContext(options)
 {
@@ -11,7 +8,9 @@ public class SubmissionDbContext(DbContextOptions<SubmissionDbContext> options) 
 
     public DbSet<Person> People { get; set; }
     public DbSet<Author> Authors { get; set; }
-    public DbSet<AuthorActor> AuthorActors { get; set; }
+    public DbSet<ArticleActor> ArticleActors { get; set; }
+    public DbSet<Asset> Assets { get; set; }
+    public DbSet<AssetTypeDefinition> AssetTypes { get; set; }
     //public DbSet<ArticleAuthor> ArticleAuthors { get; set; }
     //public DbSet<AuthorActor> AuthorActors { get; set; }
 

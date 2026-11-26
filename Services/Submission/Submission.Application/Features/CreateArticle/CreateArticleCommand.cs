@@ -1,9 +1,4 @@
-﻿using Articles.Abstractions;
-using Articles.Abstractions.Enums;
-using Blocks.Domain;
-using FluentValidation;
-using MediatR;
-using System.Text.Json.Serialization;
+﻿using Blocks.Core.FluentValidation;
 
 namespace Submission.Application.Features.CreateArticle;
 
@@ -12,27 +7,23 @@ public record CreateArticleCommand(
     string Title,
     string Scope,
     ArticleType ArticleType
-    ) : IAuditableAction, IRequest<IdResponse>
+    ) : ArticleCommand
 {
-    [JsonIgnore]
-    public DateTime CreatedOn => DateTime.UtcNow;
-    [JsonIgnore]
-    public int CreatedById { get; set; }
+    public override ArticleActionType ActionType { get; set; } = ArticleActionType.Create;
 }
 
 
-public class CreateArticleCommandValidator : AbstractValidator<CreateArticleCommand>
+public class CreateArticleCommandValidator : ArticleCommandValidator<CreateArticleCommand>
 {
     public CreateArticleCommandValidator()
     {
         RuleFor(x => x.Title)
-            .NotEmpty().WithMessage("Title Cannot be empty");
+            .NotEmptyWithMessage(nameof(CreateArticleCommand.Title));
 
         RuleFor(x => x.Scope)
-           .NotEmpty().WithMessage("Scope Cannot be empty");
+            .NotEmptyWithMessage(nameof(CreateArticleCommand.Scope));
 
         RuleFor(x => x.JournalId)
-            .GreaterThan(0).WithMessage("invalid journal id");
+            .GreaterThan(0).WithMessageForInvalidId(nameof(CreateArticleCommand.Scope));
     }
-
 }

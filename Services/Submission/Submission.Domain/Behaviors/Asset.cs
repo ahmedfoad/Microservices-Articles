@@ -1,0 +1,15 @@
+﻿namespace Submission.Domain.Entities;
+
+public partial class Asset
+{
+    internal static Asset Create(Article article, AssetTypeDefinition type)
+    {
+        return new Asset()
+        {
+            ArticleId = article.Id,
+            Article = article,
+            Name= AssetName.FromAssetType(type),
+            Type = type.Name
+        };
+    }
+}
