@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/Modules/">
     <Project Path="Modules/FileStorage.Contracts/FileStorage.Contracts.csproj" Id="1da2d62c-a7e2-4070-9d75-c865cd939803" />
+    <Project Path="Modules/FileStorage.MongoGridFS/FileStorage.MongoGridFS.csproj" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Submission/">

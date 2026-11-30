@@ -1,4 +1,6 @@
-﻿namespace Submission.API;
+﻿using FileStorage.MongoGridFS;
+
+namespace Submission.API;
 
 public static class DependancyInjection
 {
@@ -7,6 +9,8 @@ public static class DependancyInjection
         services.AddMemoryCache()
             .AddEndpointsApiExplorer()
             .AddSwaggerGen();
+
+        services.AddMongoFileStorage(configuration);
 
         return services;
     }
